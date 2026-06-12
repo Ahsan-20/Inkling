@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img src="showcase/1.jpg" alt="Inkling — chat workspace" width="900">
+  <img src="showcase/1.jpg" alt="Inkling - chat workspace" width="900">
 </p>
 
 ---
@@ -24,22 +24,22 @@ Inkling is a **privacy-preserving text-to-SQL workspace** that runs entirely on 
 
 ### Two operating modes
 
-- **Chat** — conversational workspace with streamed SQL generation, result tables, natural-language answers, bookmarks, and training-data export.
-- **Evaluation** — benchmark launcher against BIRD-dev with live per-question progress, difficulty breakdowns, and CSV export.
+- **Chat** - conversational workspace with streamed SQL generation, result tables, natural-language answers, bookmarks, and training-data export.
+- **Evaluation** - benchmark launcher against BIRD-dev with live per-question progress, difficulty breakdowns, and CSV export.
 
 ### Key result
 
-A 7B RL-trained SQL specialist (Arctic-Text2SQL-R1) reaches **67.42% execution accuracy** on the BIRD `california_schools` slice, within ~1.5 points of its cloud-served paper result — all running locally on a single GPU.
+A 7B RL-trained SQL specialist (Arctic-Text2SQL-R1) reaches **67.42% execution accuracy** on the BIRD `california_schools` slice, within ~1.5 points of its cloud-served paper result, all running locally on a single GPU.
 
 ---
 
 ## Screenshots
 
 <p align="center">
-  <img src="showcase/2.jpg" alt="Inkling — evaluation workspace" width="900">
+  <img src="showcase/2.jpg" alt="Inkling - evaluation workspace" width="900">
 </p>
 <p align="center">
-  <img src="showcase/3.jpg" alt="Inkling — setup screen" width="900">
+  <img src="showcase/3.jpg" alt="Inkling - setup screen" width="900">
 </p>
 
 ---
@@ -129,7 +129,7 @@ flowchart TB
         Routers --> Services
     end
 
-    subgraph Core["Research Core — Python"]
+    subgraph Core["Research Core - Python"]
         direction TB
         Modules["prompt_styles · schema_utils · sql_utils<br/>self_correction · sql_repair · schema_linking<br/>few_shot · evaluate"]
     end
