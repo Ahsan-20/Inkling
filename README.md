@@ -100,47 +100,69 @@ npm run dev
 
 ## Architecture
 
-```
-┌──────────────────────────────────────────────────────┐
-│  Browser · localhost:5173                             │
-│  React 19 · TypeScript · Tailwind 4 · Vite           │
-│  Pages: Landing · Setup · Chat · Eval                │
-└────────────────┬──────────────┬───────────────────────┘
-                 │ HTTP /api/*  │ WS /ws/chat
-                 │              │ WS /ws/eval/:id
-┌────────────────▼──────────────▼───────────────────────┐
-│  FastAPI · localhost:8000                              │
-│  Routers → Services → Storage                         │
-│  8 routers · 12 service modules · Pydantic v2 schemas │
-├───────────────────────────────────────────────────────┤
-│  Research Core (Python)                               │
-│  prompt_styles · schema_utils · sql_utils             │
-│  self_correction · sql_repair · schema_linking        │
-│  few_shot · evaluate                                  │
-└──────┬──────────────┬──────────────┬──────────────────┘
-       │              │              │
-  ┌────▼────┐   ┌─────▼─────┐  ┌────▼──────────┐
-  │ Ollama  │   │ SQLite    │  │ metadata.db   │
-  │ :11434  │   │ databases │  │ sessions,     │
-  │ models  │   │ BIRD+user │  │ bookmarks,    │
-  └─────────┘   └───────────┘  │ eval runs     │
-                               └───────────────┘
+```mermaid
+---
+config:
+  theme: base
+  flowchart:
+    curve: basis
+    nodeSpacing: 50
+    rankSpacing: 70
+  themeVariables:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#1a1f2a"
+    primaryBorderColor: "#e74c3c"
+    primaryTextColor: "#e7e6dd"
+    lineColor: "#87867c"
+    edgeLabelBackground: "#0e1117"
+    clusterBkg: "#161b22"
+    clusterBorder: "#3a3a35"
+---
+flowchart TB
+    Browser(["Browser · localhost:5173<br/>React 19 · TypeScript · Tailwind 4 · Vite<br/>Landing · Setup · Chat · Eval"])
+
+    subgraph API["FastAPI · localhost:8000"]
+        direction TB
+        Routers["Typed Routers<br/>chat · eval · sessions · databases<br/>prompts · bookmarks · meta · models"]
+        Services["Service Layer<br/>classifier · pipeline · summarize<br/>preprocess · upload · session"]
+        Routers --> Services
+    end
+
+    subgraph Core["Research Core — Python"]
+        direction TB
+        Modules["prompt_styles · schema_utils · sql_utils<br/>self_correction · sql_repair · schema_linking<br/>few_shot · evaluate"]
+    end
+
+    Ollama[("Ollama · :11434<br/>Arctic · Qwen3 · OmniSQL<br/>nomic-embed-text")]
+    SQLite[("SQLite Databases<br/>BIRD-dev + user uploads<br/>read-only mode")]
+    Meta[("metadata.db<br/>sessions · messages<br/>bookmarks · eval runs")]
+
+    Browser -->|"HTTP /api/*"| Routers
+    Browser -->|"WS /ws/chat<br/>WS /ws/eval/:id"| Routers
+    Services --> Core
+    Core --> Ollama
+    Core --> SQLite
+    Services --> Meta
 ```
 
 ### Chat pipeline (single turn)
 
-```
-User question
-  → Classifier (general chat vs SQL)
-    → Schema linking (optional)
-    → Few-shot retrieval (optional)
-    → SQL generation (n samples, major-vote)
-    → Self-correction (optional, retry on error)
-    → SQL repair (regex post-process)
-    → Safe-mode gate (block destructive ops)
-    → Execute on SQLite (read-only)
-    → Summarize result in natural language
-  → Streamed back over WebSocket
+```mermaid
+flowchart LR
+    Q["User question"] --> Cls{"Classifier<br/>general vs SQL"}
+    Cls -->|general| Gen["General Chat<br/>streamed response"]
+    Cls -->|SQL| SL["Schema Linking<br/><i>optional</i>"]
+    SL --> FS["Few-Shot Retrieval<br/><i>optional</i>"]
+    FS --> SQL["SQL Generation<br/>n samples · major-vote"]
+    SQL --> SC["Self-Correction<br/><i>optional, retry on error</i>"]
+    SC --> Rep["SQL Repair<br/><i>regex post-process</i>"]
+    Rep --> Gate{"Safe-Mode<br/>Gate"}
+    Gate -->|block| Refuse["Refusal + reason"]
+    Gate -->|allow| Exec[("Execute<br/>SQLite · read-only")]
+    Exec --> Sum["Summarize<br/>natural language"]
+    Sum --> Out["Streamed back<br/>over WebSocket"]
+    Gen --> Out
 ```
 
 ---
