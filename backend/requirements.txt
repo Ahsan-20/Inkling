@@ -1,0 +1,19 @@
+# Runtime dependencies for the OmniSQL-eval backend.
+# Tested with Python 3.9.0 on Windows 11.
+#
+# Python stdlib also used: sqlite3, json, re, pathlib, collections,
+# argparse, time, random, csv, os, difflib.
+
+# --- Research pipeline (CLI eval, modules) ---
+requests>=2.31.0          # Ollama HTTP API calls (evaluate.py, few_shot.py, schema_linking.py)
+tqdm>=4.66.0              # Progress bars (evaluate.py)
+numpy>=1.24.0             # Embedding cosine similarity for few-shot retrieval (few_shot.py)
+
+# --- FastAPI backend (api/) ---
+# Pinned to versions known to work with Python 3.9. Pydantic >=2.10 has a
+# typing-related incompatibility with 3.9; 2.9.2 is the last safe version.
+fastapi==0.115.6
+pydantic==2.9.2
+uvicorn[standard]==0.32.1
+python-multipart>=0.0.12  # Multipart form parsing (file uploads)
+python-dotenv>=1.0.0      # Loads .env file for BIRD path overrides etc.

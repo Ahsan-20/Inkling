@@ -1,0 +1,23 @@
+# =============================================================================
+# Inkling — root .gitignore
+# =============================================================================
+# Each subfolder (backend/, frontend/) has its own .gitignore for
+# language-specific exclusions. This file covers the monorepo root.
+
+# --- OS / IDE ---
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# --- Internal planning docs (contain local paths, not user-facing) ---
+BACKEND_PLAN.md
+command.txt
+
+# --- Stray dev images at root (not part of the project) ---
+arch diagram.jpeg
+comparision.jpg
+
+# --- Showcase video (too large for GitHub; host externally) ---
+showcase/Inkling.mp4

@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@import "@fontsource/source-serif-4/600.css";
+@import "@fontsource/source-serif-4/400-italic.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+@theme {
+  --color-paper: #0e1117;
+  --color-paper-deep: #161a24;
+  --color-paper-mark: #1f2434;
+  --color-ink: #e7e6dd;
+  --color-ink-soft: #c1c0b6;
+  --color-brown: #87867c;
+  --color-brown-soft: #58574e;
+  --color-oxblood: #e74c3c;
+  --color-oxblood-soft: #c6493a;
+  --color-gold: #8e7642;
+  --color-gold-bright: #c69c4a;
+  --color-stamp: #4a8060;
+
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+  --font-sans:  "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:  "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 12% -5%,  rgba(231,76,60,0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 95% 105%, rgba(198,156,74,0.035) 0%, transparent 65%),
+    radial-gradient(circle at 50% 50%, rgba(231,230,221,0.015) 0%, transparent 100%);
+}
+
+::selection {
+  background: var(--color-oxblood);
+  color: var(--color-paper);
+}
+
+@keyframes ink-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.ink-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  background: var(--color-ink);
+  margin-left: 2px;
+  vertical-align: -0.18em;
+  animation: ink-blink 1.05s steps(1) infinite;
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.live-dot {
+  animation: live-pulse 1.6s ease-in-out infinite;
+}
+
+.paper-texture {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(231,230,221,0.013) 0px, rgba(231,230,221,0.013) 1px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(90deg, rgba(231,230,221,0.013) 0px, rgba(231,230,221,0.013) 1px, transparent 1px, transparent 3px);
+}
+
+@keyframes press-scan {
+  0%   { transform: translateX(-100%); opacity: 0; }
+  10%  { opacity: 0.55; }
+  90%  { opacity: 0.55; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+.press-scan {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1px;
+  width: 30%;
+  background: linear-gradient(to right, transparent, var(--color-oxblood) 50%, transparent);
+  animation: press-scan 18s linear infinite;
+  animation-delay: 3s;
+  pointer-events: none;
+}
